@@ -33,6 +33,7 @@ const MENU: MenuGroup[] = [
       { icon: '📑', label: 'Contratos', soon: true },
       { icon: '🚚', label: 'Frota', soon: true },
       { icon: '🏢', label: 'Patrimônio', soon: true },
+      { icon: '📄', href: '/dashboard/dp', label: 'DP · Remessas' },
       { icon: '💰', label: 'Financeiro', soon: true },
       { icon: '📈', label: 'Indicadores', soon: true },
       { icon: '🤖', label: 'IA', soon: true },
@@ -139,6 +140,7 @@ export default function DashboardLayout({
                 </button>
               )}
               {!isCollapsed && group.items.map((item) => {
+                if (item.href === '/dashboard/dp' && !me?.roles.some(r => ['platform_admin','dp'].includes(r))) return null;
                 if (item.soon || !item.href) {
                   return (
                     <div

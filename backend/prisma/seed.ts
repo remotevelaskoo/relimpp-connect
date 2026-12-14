@@ -5,6 +5,7 @@ const prisma = new PrismaClient();
 
 // Papéis conforme seção 5 da especificação funcional.
 const ROLES: Array<{ key: string; name: string; description: string }> = [
+  { key: 'dp', name: 'Departamento Pessoal', description: 'Prepara remessas residuais.' },
   { key: 'platform_admin', name: 'Administrador da Plataforma', description: 'Configura módulos, usuários e permissões.' },
   { key: 'director', name: 'Gestor/Diretoria', description: 'Acompanha indicadores e aprova alçadas maiores.' },
   { key: 'area_manager', name: 'Gestor de Área', description: 'Aprova solicitações e acompanha a equipe.' },
